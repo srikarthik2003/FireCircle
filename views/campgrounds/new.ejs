@@ -1,0 +1,94 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card text-dark shadow">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0 text-center">Create a New Campground</h4>
+        </div>
+        <div class="card-body">
+          <form
+            action="/campgrounds"
+            method="POST"
+            class="validated-form"
+            enctype="multipart/form-data"
+            novalidate
+          >
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="campground[title]"
+                required
+              />
+              <div class="valid-feedback">Looks good!</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input
+                type="text"
+                class="form-control"
+                id="location"
+                name="campground[location]"
+                required
+              />
+              <div class="valid-feedback">Looks good!</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="price" class="form-label">Campground Price</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="price"
+                  name="campground[price]"
+                  step="0.01"
+                  required
+                />
+              </div>
+              <div class="valid-feedback">Looks good!</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea
+                class="form-control"
+                id="description"
+                name="campground[description]"
+                rows="3"
+                required
+              ></textarea>
+              <div class="valid-feedback">Looks good!</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="image" class="form-label">Upload Image(s)</label>
+              <input
+                class="form-control"
+                type="file"
+                id="image"
+                name="image"
+                multiple
+              />
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+              Add Campground
+            </button>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          <a href="/campgrounds" class="text-decoration-none"
+            >← Back to All Campgrounds</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
