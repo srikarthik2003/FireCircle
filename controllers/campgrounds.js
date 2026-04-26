@@ -4,7 +4,7 @@ const mapBoxToken = process.env.MAPBOX_TOKEN;
 const geocoder = mbxGeocoding({ accessToken: mapBoxToken });
 const { cloudinary } = require("../cloudinary");
 
-module.exports.index = async (req, res) => {
+module.exports.index = async (req, res) => {  
   res.locals.page = 'campgrounds';
   const campgrounds = await Campground.find({}).populate("popupText");
   res.render("campgrounds/index", { campgrounds });
@@ -22,7 +22,7 @@ module.exports.createCampground = async (req, res, next) => {
       limit: 1,
     })
     .send();
-
+// redirect to new campground
   if (!geoData.body.features.length) {
     req.flash("error", "invalid location - could not geocode");
     return res.redirect("/campgrounds/new");
